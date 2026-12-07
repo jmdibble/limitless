@@ -88,6 +88,11 @@ const galleries = [
         alt: "Functional cable machine",
         caption: "Functional cable machine",
       },
+      {
+        src: "/new_cardio_1.jpeg",
+        alt: "Cardio floor bikes",
+        caption: "Cardio floor bikes",
+      },
     ],
   },
 ];
@@ -114,29 +119,34 @@ export default function Gallery() {
               <Lightbox images={gallery.images}>
                 {(openAt) => (
                   <div className="gallery-bento">
-                    {gallery.images.map((image, index) => image.bento && (
-                      <button
-                        className={`gallery-bento-item ${image.featured ? "gallery-bento-main" : ""}`}
-                        key={image.src}
-                        type="button"
-                        onClick={() => openAt(index)}
-                        aria-label={`View ${image.caption}. Browse all ${gallery.images.length} ${gallery.label.toLowerCase()} photos.`}
-                      >
-                        <Image
-                          className="gallery-bento-image"
-                          src={image.src}
-                          alt={image.alt}
-                          fill
-                          quality={85}
-                          sizes={
-                            image.featured
-                              ? "(max-width: 560px) calc(100vw - 40px), (max-width: 960px) calc(100vw - 48px), 45vw"
-                              : "(max-width: 560px) calc((100vw - 52px) / 2), (max-width: 960px) calc((100vw - 64px) / 2), 21vw"
-                          }
-                        />
-                        <span className="gallery-bento-caption">{image.caption}</span>
-                      </button>
-                    ))}
+                    {gallery.images.map(
+                      (image, index) =>
+                        image.bento && (
+                          <button
+                            className={`gallery-bento-item ${image.featured ? "gallery-bento-main" : ""}`}
+                            key={image.src}
+                            type="button"
+                            onClick={() => openAt(index)}
+                            aria-label={`View ${image.caption}. Browse all ${gallery.images.length} ${gallery.label.toLowerCase()} photos.`}
+                          >
+                            <Image
+                              className="gallery-bento-image"
+                              src={image.src}
+                              alt={image.alt}
+                              fill
+                              quality={85}
+                              sizes={
+                                image.featured
+                                  ? "(max-width: 560px) calc(100vw - 40px), (max-width: 960px) calc(100vw - 48px), 45vw"
+                                  : "(max-width: 560px) calc((100vw - 52px) / 2), (max-width: 960px) calc((100vw - 64px) / 2), 21vw"
+                              }
+                            />
+                            <span className="gallery-bento-caption">
+                              {image.caption}
+                            </span>
+                          </button>
+                        ),
+                    )}
                   </div>
                 )}
               </Lightbox>
