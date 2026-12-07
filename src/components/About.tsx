@@ -88,7 +88,7 @@ export default function About() {
           <figure className="about-photo-card">
             <Image
               className="about-photo-image"
-              src="/new_cardio_4.jpeg"
+              src="/new_cardio_2.jpeg"
               alt="Cardio area"
               fill
               sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 768px) calc(100vw - 48px), (max-width: 1024px) 720px, 42vw"

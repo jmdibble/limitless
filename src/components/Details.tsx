@@ -11,8 +11,19 @@ import {
   formatHour,
 } from "@/lib/site";
 
-function CardTitle({ icon, children }: { icon: IconName; children: React.ReactNode }) {
-  return <div className="contact-card-title"><Icon className="line-icon" name={icon} /><h3>{children}</h3></div>;
+function CardTitle({
+  icon,
+  children,
+}: {
+  icon: IconName;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="contact-card-title">
+      <Icon className="line-icon" name={icon} />
+      <h3>{children}</h3>
+    </div>
+  );
 }
 
 export default function Details() {
@@ -20,7 +31,10 @@ export default function Details() {
     <section className="section contact-section" id="contact">
       <div className="container contact-layout">
         <div className="contact-heading">
-          <div className="eyebrow"><span aria-hidden="true" />Contact</div>
+          <div className="eyebrow">
+            <span aria-hidden="true" />
+            Contact
+          </div>
           <h2>Find Us</h2>
         </div>
 
@@ -30,7 +44,10 @@ export default function Details() {
             <div className="hours-list">
               {HOURS.map((item) => (
                 <div className="hours-row" key={item.label}>
-                  <span>{item.label}</span><strong>{formatHour(item.open)} – {formatHour(item.close)}</strong>
+                  <span>{item.label}</span>
+                  <strong>
+                    {formatHour(item.open)} – {formatHour(item.close)}
+                  </strong>
                 </div>
               ))}
             </div>
@@ -44,10 +61,18 @@ export default function Details() {
             <CardTitle icon="pin">Location &amp; Contact</CardTitle>
             <address className="contact-address">
               {ADDRESS.lines.map((line, i) => (
-                <span key={line}>{i > 0 && <br />}{line}</span>
+                <span key={line}>
+                  {i > 0 && <br />}
+                  {line}
+                </span>
               ))}
             </address>
-            <a className="button button-primary directions-button" href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">
+            <a
+              className="button button-primary directions-button"
+              href={DIRECTIONS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Get Directions <Icon name="arrow-up-right" />
             </a>
             <p className="parking-note">Free parking on-site</p>
@@ -55,11 +80,34 @@ export default function Details() {
 
           <article className="contact-card">
             <CardTitle icon="phone">Get in Touch</CardTitle>
-            <a className="contact-phone" href={`tel:${PHONE.tel}`}>{PHONE.display}</a>
+            <a className="contact-phone" href={`tel:${PHONE.tel}`}>
+              {PHONE.display}
+            </a>
             <div className="social-links-list">
-              <a href={SOCIAL.whatsapp} target="_blank" rel="noopener noreferrer"><Icon className="line-icon" name="whatsapp" />WhatsApp</a>
-              <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer"><Icon className="line-icon" name="instagram" />{SOCIAL.instagramHandle}</a>
-              <a href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer"><Icon className="line-icon" name="facebook" />Facebook</a>
+              <a
+                href={SOCIAL.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon className="line-icon" name="whatsapp" />
+                WhatsApp
+              </a>
+              <a
+                href={SOCIAL.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon className="line-icon" name="instagram" />
+                {SOCIAL.instagramHandle}
+              </a>
+              <a
+                href={SOCIAL.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon className="line-icon" name="facebook" />
+                Facebook
+              </a>
             </div>
           </article>
         </div>

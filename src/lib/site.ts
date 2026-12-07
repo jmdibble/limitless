@@ -63,7 +63,7 @@ export const DAY_NAMES = [
 
 // `days` use JS getDay() numbering (0 = Sunday). `open`/`close` are 24h whole hours.
 export const HOURS = [
-  { label: "Monday – Friday", short: "Mon–Fri", days: [1, 2, 3, 4, 5], open: 7, close: 21 },
+  { label: "Monday – Friday", short: "Mon–Fri", days: [1, 2, 3, 4, 5], open: 6, close: 21 },
   { label: "Saturday", short: "Sat", days: [6], open: 9, close: 20 },
   { label: "Sunday", short: "Sun", days: [0], open: 9, close: 17 },
 ];
